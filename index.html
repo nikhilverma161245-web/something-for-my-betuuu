@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubu Love Story 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4, #ffd1ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* Character */
+        .character {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        .character-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            transition: all 0.4s ease;
+            background: #ffeaa7;
+        }
+
+        .character-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 6px;
+            color: #d6336c;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+
+        .speech-bubble {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            color: #d6336c;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 280px;
+            text-align: center;
+            margin-bottom: 12px;
+            animation: floatBubble 2s ease-in-out infinite;
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+        }
+
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Bubu expressions */
+        .bubu-asking .character-img {
+            border-color: #a29bfe;
+        }
+        .bubu-sad .character-img {
+            animation: droop 0.6s ease-in-out;
+            border-color: #636e72 !important;
+            filter: grayscale(30%);
+        }
+        .bubu-love .character-img {
+            animation: pop 0.6s ease-in-out;
+            border-color: #6c5ce7 !important;
+            box-shadow: 0 0 40px rgba(108, 92, 231, 0.7) !important;
+        }
+        .bubu-crying .character-img {
+            animation: shake 0.5s ease-in-out;
+            border-color: #636e72 !important;
+            filter: grayscale(40%);
+        }
+        .bubu-excited .character-img {
+            animation: bounce 0.6s ease-in-out;
+            border-color: #fdcb6e !important;
+            box-shadow: 0 0 35px rgba(253, 203, 110, 0.6) !important;
+        }
+        .bubu-pleading .character-img {
+            animation: wiggle 0.6s ease-in-out;
+            border-color: #a29bfe !important;
+        }
+        .bubu-happy .character-img {
+            animation: pop 0.6s ease-in-out;
+            border-color: #6c5ce7 !important;
+            box-shadow: 0 0 35px rgba(108, 92, 231, 0.7) !important;
+        }
+
+        @keyframes shake {
+            0%,100% { transform: translateX(0); }
+            20% { transform: translateX(-8px) rotate(-3deg); }
+            40% { transform: translateX(8px) rotate(3deg); }
+            60% { transform: translateX(-8px) rotate(-3deg); }
+            80% { transform: translateX(8px) rotate(3deg); }
+        }
+        @keyframes bounce {
+            0%,100% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-18px) scale(1.1); }
+            60% { transform: translateY(-8px) scale(1.05); }
+        }
+        @keyframes droop {
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(10px) scale(0.92); }
+            100% { transform: translateY(0) scale(1); }
+        }
+        @keyframes wiggle {
+            0%,100% { transform: rotate(0); }
+            25% { transform: rotate(-6deg); }
+            75% { transform: rotate(6deg); }
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* Container */
+        .container {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            width: 100%;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            color: #d6336c;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 55px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            letter-spacing: 1px;
+            user-select: none;
+            position: relative;
+        }
+
+        .btn-yes {
+            background: #ff6b81;
+            color: white;
+            z-index: 2;
+        }
+        .btn-yes:hover {
+            background: #ff4757;
+            transform: scale(1.08);
+            box-shadow: 0 12px 28px rgba(255, 71, 87, 0.5);
+        }
+        .btn-no {
+            background: #dfe6e9;
+            color: #636e72;
+        }
+        .btn-no:hover {
+            background: #b2bec3;
+        }
+        .btn-no.moving {
+            position: absolute;
+            transition: left 0.05s linear, top 0.05s linear;
+            z-index: 10;
+            background: #dfe6e9;
+        }
+        .btn-ok {
+            background: #a29bfe;
+            color: white;
+        }
+        .btn-ok:hover {
+            background: #6c5ce7;
+            transform: scale(1.05);
+        }
+        .btn-skip {
+            background: #fd79a8;
+            color: white;
+            font-size: 1rem;
+            padding: 12px 25px;
+            margin-top: 15px;
+        }
+        .btn-skip:hover {
+            background: #e84393;
+            transform: scale(1.05);
+        }
+
+        .message-box {
+            font-size: 1.2rem;
+            color: #d6336c;
+            margin: 15px 0;
+            line-height: 1.6;
+            min-height: 30px;
+        }
+
+        .broken-heart {
+            font-size: 5rem;
+            animation: breakHeart 1s ease-in-out forwards;
+            display: block;
+        }
+        @keyframes breakHeart {
+            0% { transform: scale(1); opacity: 1; }
+            30% { transform: scale(1.3); opacity: 1; }
+            50% { transform: scale(1); opacity: 1; }
+            80% { transform: scale(0.8) rotate(-15deg); opacity: 0.5; }
+            100% { transform: scale(0.3) rotate(-30deg); opacity: 0; }
+        }
+
+        .big-heart {
+            font-size: 6rem;
+            animation: popHeart 0.8s ease-out forwards;
+        }
+        @keyframes popHeart {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .emoji-rain {
+            position: fixed;
+            top: -50px;
+            font-size: 2rem;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 100;
+        }
+        @keyframes fall {
+            to { top: 110vh; opacity: 0; }
+        }
+
+        .expression-label {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Bubu Character Only -->
+        <div class="character" id="bubuChar">
+            <div class="speech-bubble" id="bubuSpeech">Babu yrr... 🥺</div>
+            <img class="character-img" id="bubuFace" 
+                 src="https://i.pinimg.com/236x/01/71/9f/01719ff5788490675ee8cd7d0ab737cd.jpg" 
+                 alt="Bubu">
+            <div class="character-name">Bubu 💜</div>
+            <div class="expression-label" id="bubuExpression">asking...</div>
+        </div>
+
+        <!-- Question Container -->
+        <div class="container" id="container">
+            <h1 id="question">Babu yrr ky hogya aapko bta do naa pleasseeeeeee 😔</h1>
+            <div class="buttons" id="buttonsArea">
+                <button class="btn btn-yes" id="yesBtn">Bta dungi</button>
+                <button class="btn btn-no" id="noBtn">Nhi btaungi</button>
+            </div>
+            <div class="message-box" id="messageBox"></div>
+            <button class="btn btn-skip" id="skipBtn" style="display:none;">Skip ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // ELEMENTS
+        // ============================================
+        const container = document.getElementById("container");
+        const questionEl = document.getElementById("question");
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const messageBox = document.getElementById("messageBox");
+        const skipBtn = document.getElementById("skipBtn");
+        const bubuFace = document.getElementById("bubuFace");
+        const bubuSpeech = document.getElementById("bubuSpeech");
+        const bubuExpression = document.getElementById("bubuExpression");
+        const bubuChar = document.getElementById("bubuChar");
+
+        let state = 'question1';
+
+        // ============================================
+        // BUBU EXPRESSIONS
+        // ============================================
+        function setBubu(mood, speech) {
+            bubuExpression.textContent = mood;
+            bubuSpeech.textContent = speech;
+            bubuChar.className = 'character';
+            if (mood === 'sad') bubuChar.classList.add('bubu-sad');
+            if (mood === 'crying') bubuChar.classList.add('bubu-crying');
+            if (mood === 'love') bubuChar.classList.add('bubu-love');
+            if (mood === 'happy') bubuChar.classList.add('bubu-happy');
+            if (mood === 'excited') bubuChar.classList.add('bubu-excited');
+            if (mood === 'pleading') bubuChar.classList.add('bubu-pleading');
+            if (mood === 'asking') bubuChar.classList.add('bubu-asking');
+        }
+
+        // ============================================
+        // BUTTON HELPERS
+        // ============================================
+        function setButtons(yesText, noText, yesClass = 'btn-yes', noClass = 'btn-no') {
+            yesBtn.textContent = yesText;
+            noBtn.textContent = noText;
+            yesBtn.className = 'btn ' + yesClass;
+            noBtn.className = 'btn ' + noClass;
+            yesBtn.style.display = 'inline-block';
+            noBtn.style.display = 'inline-block';
+            skipBtn.style.display = 'none';
+            messageBox.innerHTML = '';
+            resetNoButtonPosition();
+        }
+
+        function hideButtons() {
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+        }
+
+        function resetNoButtonPosition() {
+            noBtn.classList.remove("moving");
+            noBtn.style.position = 'relative';
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+        }
+
+        function makeNoRunAway() {
+            noBtn.classList.add("moving");
+            moveNoButton();
+        }
+
+        function moveNoButton() {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            const padding = 20;
+            const maxX = containerRect.width - btnRect.width - padding;
+            const maxY = containerRect.height - btnRect.height - padding;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // ============================================
+        // EFFECTS
+        // ============================================
+        function spawnBrokenHeart() {
+            messageBox.innerHTML = '<span class="broken-heart">💔</span>';
+            setTimeout(() => { messageBox.innerHTML = ''; }, 1200);
+        }
+
+        function spawnBigHeart() {
+            messageBox.innerHTML = '<span class="big-heart">❤️</span>';
+            setTimeout(() => { messageBox.innerHTML = ''; }, 1000);
+        }
+
+        function emojiRain() {
+            const emojis = ['❤️', '💕', '💗', '💖', '💘', '💝', '💟', '🥰', '😍', '💋', '💌', '💞', '💓'];
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('span');
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.className = 'emoji-rain';
+                    emoji.style.left = Math.random() * 100 + '%';
+                    emoji.style.animationDuration = (Math.random() * 2.5 + 2) + 's';
+                    emoji.style.fontSize = (Math.random() * 2.5 + 1.5) + 'rem';
+                    document.body.appendChild(emoji);
+                    setTimeout(() => emoji.remove(), 4500);
+                }, i * 40);
+            }
+        }
+
+        // ============================================
+        // NO BUTTON HOVER (run away)
+        // ============================================
+        noBtn.addEventListener('mouseenter', () => {
+            if (noBtn.classList.contains('moving')) moveNoButton();
+        });
+        noBtn.addEventListener('touchstart', (e) => {
+            if (noBtn.classList.contains('moving')) {
+                e.preventDefault();
+                moveNoButton();
+            }
+        });
+
+        // ============================================
+        // SKIP BUTTON
+        // ============================================
+        skipBtn.addEventListener('click', () => {
+            if (state === 'broken_heart') {
+                goToQuestion('pencil_question');
+            }
+        });
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        function goToQuestion(q) {
+            state = q;
+            messageBox.innerHTML = '';
+            skipBtn.style.display = 'none';
+            resetNoButtonPosition();
+            noBtn.onclick = null;
+
+            if (q === 'question1') {
+                setBubu('asking', 'Babu yrr ky hogya? 🥺');
+                questionEl.textContent = 'Babu yrr ky hogya aapko bta do naa pleasseeeeeee 😔';
+                setButtons('Bta dungi', 'Nhi btaungi');
+                noBtn.onclick = () => {
+                    setBubu('pleading', 'Arey bta do naa please! 🙏');
+                    goToQuestion('pleading');
+                };
+            }
+            else if (q === 'pleading') {
+                setBubu('pleading', 'Please naa jaanu bta do! 😭');
+                questionEl.textContent = 'Btaa do naa yrr babu pleaseeee i req naa jaanu 🥺';
+                setButtons('Okay', 'No');
+                noBtn.onclick = () => {
+                    setBubu('pleading', 'Sun lo na meri baat! 🥺');
+                    goToQuestion('pleading');
+                };
+            }
+            else if (q === 'pyaar_question') {
+                setBubu('asking', 'Ek baat puchni h... ❤️');
+                questionEl.textContent = 'Aap mujhse pyaar krti ho ki nhi? ❤️';
+                setButtons('Krti hu', 'Nhi krti hu');
+                noBtn.onclick = () => {
+                    setBubu('crying', 'Kyu aisa bol ri ho? 💔');
+                    goToQuestion('kyu_nhi_krti');
+                };
+            }
+            else if (q === 'kyu_nhi_krti') {
+                setBubu('crying', 'Meri glti bta do na! 😭');
+                questionEl.textContent = 'Kyu ni krti aap mujhse pyaar? Meri ky glti h? M tohh apko bhht pyaar krta hu yrr please mujhse pyaar krlo naa pleasee I love uhh soo muchh babu yrr 😭💔';
+                hideButtons();
+                messageBox.innerHTML = '<button class="btn btn-ok" id="okBtn">Okay 🥺</button>';
+                document.getElementById('okBtn').addEventListener('click', () => {
+                    setBubu('sad', 'Theek h... aage badhte h... 😔');
+                    goToQuestion('parvah_question');
+                });
+            }
+            else if (q === 'parvah_question') {
+                setBubu('asking', 'Btao na sach sach! 🥺');
+                questionEl.textContent = 'Apko meri parvahh h ki nhi? 🥺';
+                setButtons('Haa', 'Naa');
+                makeNoRunAway();
+                noBtn.onclick = () => {
+                    setBubu('crying', 'Kyu ni h parvah meri? 💔');
+                    goToQuestion('kyu_ni_parvah');
+                };
+            }
+            else if (q === 'kyu_ni_parvah') {
+                setBubu('sad', 'Mujhe apna lo na please... 😢');
+                questionEl.textContent = 'Kyu ni h aap muje apna nhi manti kyy? Please yrr esa mt kro 😢';
+                setButtons('Theekh h', 'Ni, I dont care');
+                noBtn.onclick = () => {
+                    setBubu('crying', 'Dil tod diya tumne... 💔😭');
+                    spawnBrokenHeart();
+                    state = 'broken_heart';
+                    setTimeout(() => {
+                        questionEl.textContent = '💔';
+                        hideButtons();
+                        skipBtn.style.display = 'inline-block';
+                    }, 1000);
+                };
+            }
+            else if (q === 'pencil_question') {
+                setBubu('excited', 'Chalo ek game khelte h! ✏️');
+                questionEl.textContent = 'Bolo pencil ✏️';
+                setButtons('Pencil', 'Pen');
+                noBtn.onclick = () => {
+                    setBubu('pleading', 'Pencil bolo na please! 😄');
+                    goToQuestion('pencil_question');
+                };
+            }
+            else if (q === 'pencil_win') {
+                setBubu('happy', 'Sara gussa cancel! Yay! 🎉');
+                questionEl.textContent = 'Aapka sara gussa cancel! 😤➡️😊';
+                hideButtons();
+                spawnBigHeart();
+                setTimeout(() => {
+                    messageBox.innerHTML = '<button class="btn btn-skip" id="gotoLast">Skip ➡️</button>';
+                    document.getElementById('gotoLast').addEventListener('click', () => goToQuestion('last_question'));
+                }, 1200);
+            }
+            else if (q === 'last_question') {
+                setBubu('love', 'I love uhh soo muchh babu! 😘');
+                questionEl.textContent = 'Betu abhi bhi gussa ho? Ky maan bhi jaao na yrr I love uhhh soo muchhhhhhhh naa sorry bcchaa 😘';
+                setButtons('Okay ji', 'Nohhhhhh');
+                makeNoRunAway();
+                noBtn.onclick = () => {};
+            }
+            else if (q === 'ending') {
+                setBubu('love', 'Forever babu! 💖😍');
+                questionEl.textContent = 'Yrr betu I lovee uhh soo muchh yrr forever! 💖';
+                hideButtons();
+                skipBtn.style.display = 'none';
+                messageBox.innerHTML = '❤️💕💗💖💘💝💟🥰😍💋💌💞💓💐🌹💏💑';
+                emojiRain();
+            }
+        }
+
+        // ============================================
+        // YES BUTTON NAVIGATION
+        // ============================================
+        yesBtn.addEventListener('click', () => {
+            if (state === 'question1') {
+                setBubu('happy', 'Sachhi? Bta dogi? 😊');
+                goToQuestion('pyaar_question');
+            }
+            else if (state === 'pleading') {
+                setBubu('happy', 'Thank u babu! 🥰');
+                goToQuestion('pyaar_question');
+            }
+            else if (state === 'pyaar_question') {
+                setBubu('love', 'Mujhe bhi! I love u! 😍');
+                goToQuestion('parvah_question');
+            }
+            else if (state === 'parvah_question') {
+                setBubu('happy', 'Thank u jaanu! 😊');
+                goToQuestion('pencil_question');
+            }
+            else if (state === 'kyu_ni_parvah') {
+                setBubu('happy', 'Chalo theek h! 😊');
+                goToQuestion('pencil_question');
+            }
+            else if (state === 'pencil_question') {
+                setBubu('excited', 'Pencil! Sahi jawab! 🎉');
+                goToQuestion('pencil_win');
+            }
+            else if (state === 'last_question') {
+                setBubu('love', 'Maan gyi! I love u! 😍💖');
+                goToQuestion('ending');
+            }
+        });
+
+        // ============================================
+        // INIT
+        // ============================================
+        goToQuestion('question1');
+
+        window.addEventListener('resize', () => {
+            if (noBtn.classList.contains('moving')) moveNoButton();
+        });
+    </script>
+</body>
+</html>
